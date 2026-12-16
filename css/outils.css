@@ -3,91 +3,461 @@
    (convertisseur id="cvb" et calculatrice binaire id="cbc").
    Tout est isolé sous la classe .cvb : ça ne touche pas au reste du site.
    Pour changer les couleurs : modifie les variables --cvb-… ci-dessous.
+
+   RAPPEL (voir style.css pour le détail) : une règle CSS = sélecteur { propriété: valeur; }
+   Ici, chaque réglage est écrit sur sa propre ligne avec une explication.
+   ".cvb .cvb-panel" (deux sélecteurs séparés par un espace) = "les .cvb-panel placés
+   À L'INTÉRIEUR d'un .cvb". Une virgule sépare plusieurs sélecteurs qui partagent les mêmes réglages.
    ========================================================== */
+
+/* .cvb = le cadre de chaque outil (section class="cvb") */
 .cvb{
-  --cvb-bg:#f4f6f8; --cvb-surface:#ffffff; --cvb-fg:#17202a; --cvb-muted:#5b6774; --cvb-line:#d5dbe2;
-  --cvb-dec:#2557d6; --cvb-bin:#0f8a5f; --cvb-hex:#b4511d; --cvb-err:#c0263a;
-  --cvb-mono:ui-monospace,"Cascadia Code","JetBrains Mono",Consolas,Menlo,monospace;
-  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  background:var(--cvb-bg); color:var(--cvb-fg);
-  padding:0; border-radius:12px; border:1px solid var(--cvb-line); overflow:hidden; line-height:1.5; font-size:15px;
+  /* --- Variables de couleurs de l'outil (modifie ces valeurs pour changer les couleurs) --- */
+  --cvb-bg:#f4f6f8; /* fond gris très clair */
+  --cvb-surface:#ffffff; /* fond des panneaux (blanc) */
+  --cvb-fg:#17202a; /* couleur du texte (presque noir) */
+  --cvb-muted:#5b6774; /* gris pour le texte secondaire */
+  --cvb-line:#d5dbe2; /* gris clair pour les traits */
+  --cvb-dec:#2557d6; /* bleu = nombres DÉCIMAUX */
+  --cvb-bin:#0f8a5f; /* vert = nombres BINAIRES */
+  --cvb-hex:#b4511d; /* orange = nombres HEXADÉCIMAUX */
+  --cvb-err:#c0263a; /* rouge = messages d'erreur */
+  --cvb-mono:ui-monospace,"Cascadia Code","JetBrains Mono",Consolas,Menlo,monospace; /* police "chasse fixe" (chaque caractère a la même largeur : idéal pour les chiffres alignés) */
+  /* --- Réglages du cadre lui-même --- */
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; /* police du texte */
+  background:var(--cvb-bg); /* fond gris clair */
+  color:var(--cvb-fg); /* couleur du texte */
+  padding:0; /* pas d'espace intérieur */
+  border-radius:12px; /* coins arrondis */
+  border:1px solid var(--cvb-line); /* fin trait gris autour */
+  overflow:hidden; /* ce qui dépasse du cadre est caché */
+  line-height:1.5; /* hauteur de ligne */
+  font-size:15px; /* taille du texte */
 }
-.cvb *{box-sizing:border-box}
-.cvb h2{margin:0;font-size:1.5rem;font-weight:800;letter-spacing:-.01em}
-.cvb h3{margin:0 0 6px;font-size:.9rem}
-.cvb p{margin:0}
-.cvb .cvb-inner{max-width:1000px;margin:0 auto}
-.cvb h2.cvb-acc-h{margin:0;font-size:inherit}
-.cvb button.cvb-acc{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 16px;padding:18px 20px;cursor:pointer;color:var(--cvb-fg);border-radius:12px}
-.cvb button.cvb-acc:hover .cvb-chev{filter:brightness(1.35)}
-.cvb button.cvb-acc:focus-visible{outline:3px solid var(--cvb-dec);outline-offset:-3px}
-.cvb .cvb-acc-title{font-size:1.35rem;font-weight:800;letter-spacing:-.01em;line-height:1.25}
-.cvb .cvb-acc-sub{grid-column:1;font-size:.88rem;color:var(--cvb-muted);font-weight:400}
-.cvb .cvb-chev{grid-row:1/span 2;grid-column:2;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--cvb-fg);color:var(--cvb-surface);transition:transform .25s ease}
-.cvb .cvb-chev svg{width:18px;height:18px}
-.cvb.cvb-open .cvb-chev{transform:rotate(180deg)}
-.cvb .cvb-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
-.cvb.cvb-open .cvb-body{grid-template-rows:1fr}
-.cvb .cvb-body-clip{overflow:hidden;min-height:0}
-.cvb .cvb-body-in{display:grid;gap:20px;padding:0 16px 20px}
+.cvb *{box-sizing:border-box} /* tout dans l'outil : la largeur inclut marges intérieures et bordure */
+.cvb h2{
+  margin:0; /* pas d'espace extérieur */
+  font-size:1.5rem; /* taille du titre */
+  font-weight:800; /* très gras */
+  letter-spacing:-.01em; /* lettres un peu resserrées */
+}
+.cvb h3{
+  margin:0 0 6px; /* 6px d'espace sous les petits titres */
+  font-size:.9rem; /* petite taille */
+}
+.cvb p{margin:0} /* les paragraphes n'ont pas d'espace extérieur */
+.cvb .cvb-inner{
+  max-width:1000px; /* largeur maximale du contenu */
+  margin:0 auto; /* centré */
+}
+.cvb h2.cvb-acc-h{
+  margin:0; /* pas d'espace */
+  font-size:inherit; /* "inherit" = prend la taille du parent */
+}
+/* Le gros bouton-titre qui ouvre/ferme l'outil (accordéon) */
+.cvb button.cvb-acc{
+  all:unset; /* efface TOUS les styles par défaut du bouton pour repartir de zéro */
+  box-sizing:border-box; /* la largeur inclut les marges intérieures */
+  width:100%; /* occupe toute la largeur */
+  display:grid; /* disposition en grille */
+  grid-template-columns:1fr auto; /* 2 colonnes : la 1re prend tout l'espace restant (1fr), la 2e s'adapte à son contenu (auto) */
+  align-items:center; /* centré verticalement */
+  gap:4px 16px; /* espace entre lignes (4px) et entre colonnes (16px) */
+  padding:18px 20px; /* espace intérieur */
+  cursor:pointer; /* main au survol */
+  color:var(--cvb-fg); /* couleur du texte */
+  border-radius:12px; /* coins arrondis */
+}
+.cvb button.cvb-acc:hover .cvb-chev{filter:brightness(1.35)} /* au survol du bouton, la pastille flèche s'éclaircit */
+.cvb button.cvb-acc:focus-visible{
+  outline:3px solid var(--cvb-dec); /* contour bleu de 3px quand on y accède au clavier */
+  outline-offset:-3px; /* contour à l'intérieur du bouton */
+}
+.cvb .cvb-acc-title{
+  font-size:1.35rem; /* taille du titre de l'outil */
+  font-weight:800; /* très gras */
+  letter-spacing:-.01em; /* lettres légèrement resserrées */
+  line-height:1.25; /* hauteur de ligne */
+}
+.cvb .cvb-acc-sub{
+  grid-column:1; /* placé dans la 1re colonne */
+  font-size:.88rem; /* petit texte */
+  color:var(--cvb-muted); /* gris */
+  font-weight:400; /* graisse normale */
+}
+/* .cvb-chev = la pastille ronde avec la flèche */
+.cvb .cvb-chev{
+  grid-row:1/span 2; /* occupe 2 lignes de hauteur (commence ligne 1, s'étend sur 2) */
+  grid-column:2; /* dans la 2e colonne (à droite) */
+  width:38px; /* largeur */
+  height:38px; /* hauteur */
+  border-radius:50%; /* 50% = cercle parfait */
+  display:grid; /* grille... */
+  place-items:center; /* ...pour centrer la flèche dedans */
+  background:var(--cvb-fg); /* fond sombre */
+  color:var(--cvb-surface); /* flèche blanche */
+  transition:transform .25s ease; /* rotation douce en 0,25 s */
+}
+.cvb .cvb-chev svg{
+  width:18px; /* largeur de l'icône flèche */
+  height:18px; /* hauteur de l'icône flèche */
+}
+.cvb.cvb-open .cvb-chev{transform:rotate(180deg)} /* outil ouvert : la flèche fait un demi-tour (180°) */
+/* Le corps de l'outil : se déplie en douceur */
+.cvb .cvb-body{
+  display:grid; /* grille d'une seule ligne... */
+  grid-template-rows:0fr; /* ...dont la hauteur est 0 : fermé */
+  transition:grid-template-rows .3s ease; /* l'ouverture est animée sur 0,3 s */
+}
+.cvb.cvb-open .cvb-body{grid-template-rows:1fr} /* outil ouvert : la ligne prend toute sa hauteur */
+.cvb .cvb-body-clip{
+  overflow:hidden; /* cache le contenu pendant que la hauteur est à 0 */
+  min-height:0; /* autorise la hauteur à descendre jusqu'à 0 */
+}
+.cvb .cvb-body-in{
+  display:grid; /* les panneaux sont empilés */
+  gap:20px; /* 20px entre chaque panneau */
+  padding:0 16px 20px; /* espace intérieur : 0 haut, 16px côtés, 20px bas */
+}
+/* Si la personne a réduit les animations dans son système : on les coupe */
 @media (prefers-reduced-motion:reduce){.cvb .cvb-body,.cvb .cvb-chev{transition:none}}
-.cvb .cvb-lede{color:var(--cvb-muted);margin-top:4px}
-.cvb .cvb-dec{color:var(--cvb-dec)} .cvb .cvb-bin{color:var(--cvb-bin)} .cvb .cvb-hex{color:var(--cvb-hex)}
-.cvb .cvb-panel{background:var(--cvb-surface);border:1px solid var(--cvb-line);border-radius:10px;padding:18px;min-width:0}
-.cvb .cvb-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.cvb .cvb-lede{
+  color:var(--cvb-muted); /* texte gris */
+  margin-top:4px; /* petit espace au-dessus */
+}
+/* Classes de couleur : on ajoute "cvb-dec" à un élément pour le colorer en bleu, etc. */
+.cvb .cvb-dec{color:var(--cvb-dec)} /* texte bleu (décimal) */
+.cvb .cvb-bin{color:var(--cvb-bin)} /* texte vert (binaire) */
+.cvb .cvb-hex{color:var(--cvb-hex)} /* texte orange (hexa) */
+/* .cvb-panel = un "bloc blanc" qui contient une partie de l'outil */
+.cvb .cvb-panel{
+  background:var(--cvb-surface); /* fond blanc */
+  border:1px solid var(--cvb-line); /* fin trait gris */
+  border-radius:10px; /* coins arrondis */
+  padding:18px; /* espace intérieur */
+  min-width:0; /* évite qu'un contenu large élargisse le panneau */
+}
+/* .cvb-top = rangée de 2 panneaux côte à côte */
+.cvb .cvb-top{
+  display:grid; /* grille */
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr); /* 2 colonnes de largeur égale */
+  gap:20px; /* espace entre les colonnes */
+}
+/* Sur écran de 760px ou moins (téléphone) : une seule colonne (les 2 panneaux s'empilent) */
 @media (max-width:760px){.cvb .cvb-top{grid-template-columns:1fr}}
-.cvb .cvb-field{display:grid;gap:5px;margin-bottom:12px}
-.cvb .cvb-label{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:flex;justify-content:space-between}
-.cvb .cvb-label small{color:var(--cvb-muted);font-weight:400;letter-spacing:0;text-transform:none;font-family:var(--cvb-mono)}
-.cvb .cvb-box{display:flex;border:2px solid var(--cvb-line);border-radius:8px;overflow:hidden;background:var(--cvb-bg)}
-.cvb .cvb-box:focus-within{border-color:currentColor}
-.cvb .cvb-prefix{font-family:var(--cvb-mono);font-weight:600;padding:0 10px;display:flex;align-items:center;font-size:.9rem;background:var(--cvb-surface)}
-.cvb input{flex:1;min-width:0;border:0;background:transparent;color:var(--cvb-fg);font-family:var(--cvb-mono);font-size:1.1rem;padding:10px 12px;outline:none}
-.cvb .cvb-err{color:var(--cvb-err);font-size:.85rem;min-height:1.3em}
-.cvb .cvb-actions{display:flex;flex-wrap:wrap;gap:8px}
-.cvb button{font:inherit;font-weight:700;font-size:.88rem;border-radius:7px;padding:8px 13px;cursor:pointer;border:1px solid var(--cvb-line);background:var(--cvb-surface);color:var(--cvb-fg)}
-.cvb button.cvb-primary{background:var(--cvb-fg);color:var(--cvb-surface);border-color:var(--cvb-fg)}
-.cvb button:focus-visible,.cvb input:focus-visible{outline:3px solid var(--cvb-dec);outline-offset:2px}
-.cvb .cvb-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.cvb .cvb-chips button{font-family:var(--cvb-mono);font-weight:400;font-size:.8rem;padding:3px 9px}
-.cvb .cvb-bits{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.cvb .cvb-nib{display:grid;gap:3px;justify-items:center}
-.cvb .cvb-nib-bits{display:flex;gap:2px}
-.cvb .cvb-bit{width:24px;height:28px;display:grid;place-items:center;border-radius:4px;font-family:var(--cvb-mono);font-weight:600;background:var(--cvb-bg);color:var(--cvb-muted);border:1px solid var(--cvb-line)}
-.cvb .cvb-bit.on{background:var(--cvb-bin);color:#fff;border-color:var(--cvb-bin)}
-.cvb .cvb-point{font-family:var(--cvb-mono);font-weight:800;font-size:1.4rem;align-self:start;line-height:28px;color:var(--cvb-fg)}
-.cvb .cvb-nib-hex{font-family:var(--cvb-mono);font-weight:700;color:var(--cvb-hex)}
-.cvb .cvb-steps{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-content:start}
-.cvb .cvb-steps>*{min-width:0}
-.cvb pre{font-family:var(--cvb-mono);font-size:.8rem;line-height:1.7;background:var(--cvb-bg);border-radius:6px;padding:10px 12px;overflow-x:auto;margin:0;white-space:pre}
-.cvb .cvb-muted{color:var(--cvb-muted)}
-.cvb .cvb-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-.cvb .cvb-tbl{overflow-x:auto;margin-top:10px}
-.cvb table{border-collapse:collapse;width:100%;font-family:var(--cvb-mono);font-variant-numeric:tabular-nums;font-size:.9rem}
-.cvb th{font-family:inherit;text-align:left;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:8px 10px;border-bottom:2px solid var(--cvb-line)}
-.cvb td{padding:6px 10px;border-bottom:1px solid var(--cvb-line);white-space:nowrap}
-.cvb tbody tr{cursor:pointer} .cvb tbody tr:hover td{background:var(--cvb-bg)}
-.cvb td.cvb-del{text-align:right} .cvb td.cvb-del button{padding:1px 8px;font-weight:400}
-.cvb .cvb-ref{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px;margin-top:10px}
-.cvb .cvb-ref div{display:flex;justify-content:space-between;font-family:var(--cvb-mono);font-size:.86rem;padding:5px 10px;border:1px solid var(--cvb-line);border-radius:6px;background:var(--cvb-surface)}
+.cvb .cvb-field{
+  display:grid; /* étiquette et champ empilés */
+  gap:5px; /* espace entre eux */
+  margin-bottom:12px; /* espace sous chaque champ */
+}
+/* .cvb-label = l'étiquette d'un champ (ex : "DÉCIMAL base 10") */
+.cvb .cvb-label{
+  font-size:.72rem; /* très petit */
+  font-weight:700; /* gras */
+  letter-spacing:.08em; /* lettres espacées */
+  text-transform:uppercase; /* TOUT EN MAJUSCULES */
+  display:flex; /* éléments côte à côte */
+  justify-content:space-between; /* un à gauche, un à droite */
+}
+.cvb .cvb-label small{
+  color:var(--cvb-muted); /* gris */
+  font-weight:400; /* graisse normale */
+  letter-spacing:0; /* espacement normal */
+  text-transform:none; /* pas de majuscules forcées */
+  font-family:var(--cvb-mono); /* police à chasse fixe */
+}
+/* .cvb-box = le cadre autour d'un champ de saisie (préfixe + zone de texte) */
+.cvb .cvb-box{
+  display:flex; /* préfixe et zone de texte côte à côte */
+  border:2px solid var(--cvb-line); /* trait gris de 2px */
+  border-radius:8px; /* coins arrondis */
+  overflow:hidden; /* rien ne dépasse des coins */
+  background:var(--cvb-bg); /* fond gris clair */
+}
+.cvb .cvb-box:focus-within{border-color:currentColor} /* quand on tape dedans : le trait prend la couleur du texte (bleu/vert/orange selon le champ) */
+/* .cvb-prefix = le petit texte à gauche du champ ("0b", "0x", "(10)") */
+.cvb .cvb-prefix{
+  font-family:var(--cvb-mono); /* chasse fixe */
+  font-weight:600; /* semi-gras */
+  padding:0 10px; /* 10px d'espace à gauche et à droite */
+  display:flex; /* flex... */
+  align-items:center; /* ...pour centrer verticalement */
+  font-size:.9rem; /* taille */
+  background:var(--cvb-surface); /* fond blanc */
+}
+/* input = les zones où l'on tape */
+.cvb input{
+  flex:1; /* prend tout l'espace restant dans le cadre */
+  min-width:0; /* peut rétrécir si besoin */
+  border:0; /* pas de bordure propre */
+  background:transparent; /* fond transparent */
+  color:var(--cvb-fg); /* couleur du texte tapé */
+  font-family:var(--cvb-mono); /* chasse fixe */
+  font-size:1.1rem; /* taille du texte tapé */
+  padding:10px 12px; /* espace intérieur */
+  outline:none; /* enlève le contour par défaut (le cadre gère déjà l'effet) */
+}
+.cvb .cvb-err{
+  color:var(--cvb-err); /* rouge */
+  font-size:.85rem; /* petit */
+  min-height:1.3em; /* réserve la hauteur d'une ligne même vide (évite que la page saute) */
+}
+.cvb .cvb-actions{
+  display:flex; /* boutons côte à côte */
+  flex-wrap:wrap; /* retour à la ligne si manque de place */
+  gap:8px; /* espace entre les boutons */
+}
+/* button = tous les boutons de l'outil */
+.cvb button{
+  font:inherit; /* même police que le reste */
+  font-weight:700; /* gras */
+  font-size:.88rem; /* taille */
+  border-radius:7px; /* coins arrondis */
+  padding:8px 13px; /* espace intérieur : 8px haut/bas, 13px côtés */
+  cursor:pointer; /* main au survol */
+  border:1px solid var(--cvb-line); /* fin trait gris */
+  background:var(--cvb-surface); /* fond blanc */
+  color:var(--cvb-fg); /* texte sombre */
+}
+.cvb button.cvb-primary{
+  background:var(--cvb-fg); /* bouton principal : fond sombre */
+  color:var(--cvb-surface); /* texte blanc */
+  border-color:var(--cvb-fg); /* bordure sombre */
+}
+.cvb button:focus-visible,.cvb input:focus-visible{
+  outline:3px solid var(--cvb-dec); /* contour bleu au clavier */
+  outline-offset:2px; /* décalé de 2px */
+}
+/* .cvb-chips = la rangée de petits boutons d'exemples (42, 255...) */
+.cvb .cvb-chips{
+  display:flex; /* côte à côte */
+  flex-wrap:wrap; /* retour à la ligne */
+  gap:6px; /* espace entre eux */
+  margin-top:10px; /* espace au-dessus */
+}
+.cvb .cvb-chips button{
+  font-family:var(--cvb-mono); /* chasse fixe */
+  font-weight:400; /* graisse normale */
+  font-size:.8rem; /* petit */
+  padding:3px 9px; /* peu d'espace intérieur : bouton compact */
+}
+/* .cvb-bits = zone qui affiche les bits sous forme de petites cases */
+.cvb .cvb-bits{
+  display:flex; /* groupes côte à côte */
+  flex-wrap:wrap; /* retour à la ligne */
+  gap:10px; /* espace entre les groupes */
+  margin-top:14px; /* espace au-dessus */
+}
+.cvb .cvb-nib{
+  display:grid; /* bits au-dessus, chiffre hexa en dessous */
+  gap:3px; /* espace entre les deux */
+  justify-items:center; /* centré horizontalement */
+}
+.cvb .cvb-nib-bits{
+  display:flex; /* 4 cases côte à côte */
+  gap:2px; /* espace entre les cases */
+}
+/* .cvb-bit = UNE case de bit (un 0 ou un 1) */
+.cvb .cvb-bit{
+  width:24px; /* largeur de la case */
+  height:28px; /* hauteur de la case */
+  display:grid; /* grille... */
+  place-items:center; /* ...pour centrer le chiffre */
+  border-radius:4px; /* coins arrondis */
+  font-family:var(--cvb-mono); /* chasse fixe */
+  font-weight:600; /* semi-gras */
+  background:var(--cvb-bg); /* fond gris clair (bit à 0) */
+  color:var(--cvb-muted); /* texte gris */
+  border:1px solid var(--cvb-line); /* fin trait */
+}
+.cvb .cvb-bit.on{
+  background:var(--cvb-bin); /* bit à 1 : fond vert */
+  color:#fff; /* chiffre blanc */
+  border-color:var(--cvb-bin); /* bordure verte */
+}
+.cvb .cvb-point{
+  font-family:var(--cvb-mono); /* chasse fixe */
+  font-weight:800; /* très gras */
+  font-size:1.4rem; /* grand : c'est la virgule ou le signe − */
+  align-self:start; /* aligné en haut */
+  line-height:28px; /* même hauteur que les cases pour être aligné avec elles */
+  color:var(--cvb-fg); /* couleur sombre */
+}
+.cvb .cvb-nib-hex{
+  font-family:var(--cvb-mono); /* chasse fixe */
+  font-weight:700; /* gras */
+  color:var(--cvb-hex); /* orange : c'est le chiffre hexa */
+}
+/* .cvb-steps = panneau du calcul détaillé */
+.cvb .cvb-steps{
+  display:grid; /* blocs empilés */
+  grid-template-columns:minmax(0,1fr); /* une seule colonne qui peut rétrécir */
+  gap:14px; /* espace entre les blocs */
+  align-content:start; /* collés en haut du panneau */
+}
+.cvb .cvb-steps>*{min-width:0} /* chaque enfant direct peut rétrécir (évite de déborder) */
+/* pre = texte "tel quel" avec espaces et retours à la ligne conservés (calculs posés) */
+.cvb pre{
+  font-family:var(--cvb-mono); /* chasse fixe : les colonnes restent alignées */
+  font-size:.8rem; /* petit */
+  line-height:1.7; /* lignes aérées */
+  background:var(--cvb-bg); /* fond gris clair */
+  border-radius:6px; /* coins arrondis */
+  padding:10px 12px; /* espace intérieur */
+  overflow-x:auto; /* barre de défilement horizontale si trop large */
+  margin:0; /* pas d'espace extérieur */
+  white-space:pre; /* conserve exactement les espaces et retours à la ligne */
+}
+.cvb .cvb-muted{color:var(--cvb-muted)} /* classe utilitaire : texte gris */
+.cvb .cvb-row{
+  display:flex; /* titre et bouton côte à côte */
+  justify-content:space-between; /* un à gauche, un à droite */
+  align-items:center; /* centrés verticalement */
+  flex-wrap:wrap; /* retour à la ligne si manque de place */
+  gap:10px; /* espace entre eux */
+}
+.cvb .cvb-tbl{
+  overflow-x:auto; /* défilement horizontal si le tableau est large */
+  margin-top:10px; /* espace au-dessus */
+}
+/* table = les tableaux (tableau perso, historique) */
+.cvb table{
+  border-collapse:collapse; /* fusionne les bordures des cellules */
+  width:100%; /* pleine largeur */
+  font-family:var(--cvb-mono); /* chasse fixe */
+  font-variant-numeric:tabular-nums; /* tous les chiffres ont la même largeur */
+  font-size:.9rem; /* taille */
+}
+/* th = cellule d'en-tête de colonne */
+.cvb th{
+  font-family:inherit; /* même police que le parent */
+  text-align:left; /* alignée à gauche */
+  font-size:.72rem; /* petit */
+  letter-spacing:.08em; /* lettres espacées */
+  text-transform:uppercase; /* MAJUSCULES */
+  padding:8px 10px; /* espace intérieur */
+  border-bottom:2px solid var(--cvb-line); /* trait épais sous l'en-tête */
+}
+/* td = cellule normale */
+.cvb td{
+  padding:6px 10px; /* espace intérieur */
+  border-bottom:1px solid var(--cvb-line); /* fin trait sous chaque ligne */
+  white-space:nowrap; /* le texte ne passe jamais à la ligne */
+}
+.cvb tbody tr{cursor:pointer} /* chaque ligne du tableau est cliquable : main au survol */
+.cvb tbody tr:hover td{background:var(--cvb-bg)} /* ligne survolée : fond gris clair */
+.cvb td.cvb-del{text-align:right} /* cellule du bouton ✕ : alignée à droite */
+.cvb td.cvb-del button{
+  padding:1px 8px; /* bouton ✕ compact */
+  font-weight:400; /* graisse normale */
+}
+/* .cvb-ref = la grille de référence 0 à 15 */
+.cvb .cvb-ref{
+  display:grid; /* grille */
+  grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); /* autant de colonnes que possible, chacune d'au moins 140px */
+  gap:6px; /* espace entre les cases */
+  margin-top:10px; /* espace au-dessus */
+}
+.cvb .cvb-ref div{
+  display:flex; /* les 3 valeurs côte à côte */
+  justify-content:space-between; /* réparties sur la largeur */
+  font-family:var(--cvb-mono); /* chasse fixe */
+  font-size:.86rem; /* taille */
+  padding:5px 10px; /* espace intérieur */
+  border:1px solid var(--cvb-line); /* fin trait */
+  border-radius:6px; /* coins arrondis */
+  background:var(--cvb-surface); /* fond blanc */
+}
 
 /* Ajustements par rapport au style général du site */
-section.cvb{margin-bottom:1.25rem}
-.cvb h3{text-align:left}
-.cvb input::placeholder{color:var(--cvb-muted);opacity:.75;text-transform:none;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:.95rem}
+section.cvb{margin-bottom:1.25rem} /* la balise <section class="cvb"> a un espace sous elle */
+.cvb h3{text-align:left} /* les h3 de l'outil sont alignés à gauche (au lieu de centrés par style.css) */
+.cvb input::placeholder{
+  color:var(--cvb-muted); /* ::placeholder = le texte d'aide grisé dans un champ vide ; en gris */
+  opacity:.75; /* un peu transparent */
+  text-transform:none; /* pas de majuscules forcées */
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; /* police normale (pas à chasse fixe) */
+  font-size:.95rem; /* taille */
+}
 
 /* ---------- Calculatrice binaire ---------- */
-.cvb .cbc-eq{font-size:.85rem;color:var(--cvb-muted);min-height:1.3em;font-family:var(--cvb-mono)}
-.cvb .cbc-ops{display:flex;gap:6px;margin:2px 0 12px}
-.cvb .cbc-ops button{flex:1;font-family:var(--cvb-mono);font-size:1.25rem;padding:6px 0}
-.cvb .cbc-ops button[aria-pressed="true"]{background:var(--cvb-fg);color:var(--cvb-surface);border-color:var(--cvb-fg)}
-.cvb .cbc-result{background:var(--cvb-bg);border:1px solid var(--cvb-line);border-radius:8px;padding:12px 14px;margin-bottom:12px}
-.cvb .cbc-res-title{font-size:.85rem;color:var(--cvb-muted);margin-bottom:6px;font-family:var(--cvb-mono)}
-.cvb .cbc-res-grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center}
-.cvb .cbc-res-grid output{font-family:var(--cvb-mono);font-size:1.1rem;font-weight:600;overflow-wrap:anywhere}
-.cvb .cbc-check{font-size:.88rem;margin:0}
-.cvb .cbc-rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:10px}
-.cvb .cbc-rules div{border:1px solid var(--cvb-line);border-radius:8px;padding:10px 12px;background:var(--cvb-surface)}
-.cvb .cbc-rules h4{margin:0 0 4px;font-size:.9rem}
-.cvb .cbc-rules pre{font-size:.82rem;background:transparent;padding:0;white-space:pre-wrap}
-.cvb .cbc-tip{font-size:.88rem;margin-top:10px}
+.cvb .cbc-eq{
+  font-size:.85rem; /* petit */
+  color:var(--cvb-muted); /* gris */
+  min-height:1.3em; /* hauteur réservée même si vide */
+  font-family:var(--cvb-mono); /* chasse fixe */
+}
+/* .cbc-ops = la rangée des 4 boutons + − × ÷ */
+.cvb .cbc-ops{
+  display:flex; /* boutons côte à côte */
+  gap:6px; /* espace entre eux */
+  margin:2px 0 12px; /* 2px au-dessus, 0 côtés, 12px dessous */
+}
+.cvb .cbc-ops button{
+  flex:1; /* chaque bouton prend la même part de la largeur */
+  font-family:var(--cvb-mono); /* chasse fixe */
+  font-size:1.25rem; /* gros symbole */
+  padding:6px 0; /* espace haut/bas, rien sur les côtés */
+}
+.cvb .cbc-ops button[aria-pressed="true"]{
+  background:var(--cvb-fg); /* bouton choisi : fond sombre */
+  color:var(--cvb-surface); /* symbole blanc */
+  border-color:var(--cvb-fg); /* bordure sombre */
+}
+/* .cbc-result = la zone qui affiche le résultat */
+.cvb .cbc-result{
+  background:var(--cvb-bg); /* fond gris clair */
+  border:1px solid var(--cvb-line); /* fin trait */
+  border-radius:8px; /* coins arrondis */
+  padding:12px 14px; /* espace intérieur */
+  margin-bottom:12px; /* espace dessous */
+}
+.cvb .cbc-res-title{
+  font-size:.85rem; /* petit */
+  color:var(--cvb-muted); /* gris */
+  margin-bottom:6px; /* espace dessous */
+  font-family:var(--cvb-mono); /* chasse fixe */
+}
+.cvb .cbc-res-grid{
+  display:grid; /* grille */
+  grid-template-columns:auto minmax(0,1fr); /* colonne 1 : étiquettes (largeur selon contenu) ; colonne 2 : valeurs (le reste) */
+  gap:4px 12px; /* 4px entre lignes, 12px entre colonnes */
+  align-items:center; /* centré verticalement */
+}
+.cvb .cbc-res-grid output{
+  font-family:var(--cvb-mono); /* chasse fixe */
+  font-size:1.1rem; /* taille */
+  font-weight:600; /* semi-gras */
+  overflow-wrap:anywhere; /* un long nombre peut être coupé n'importe où pour ne pas déborder */
+}
+.cvb .cbc-check{
+  font-size:.88rem; /* petit */
+  margin:0; /* pas d'espace extérieur */
+}
+/* .cbc-rules = les 4 cartes de "règles à connaître" */
+.cvb .cbc-rules{
+  display:grid; /* grille */
+  grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); /* autant de colonnes que possible, d'au moins 200px */
+  gap:10px; /* espace entre les cartes */
+  margin-top:10px; /* espace au-dessus */
+}
+.cvb .cbc-rules div{
+  border:1px solid var(--cvb-line); /* fin trait */
+  border-radius:8px; /* coins arrondis */
+  padding:10px 12px; /* espace intérieur */
+  background:var(--cvb-surface); /* fond blanc */
+}
+.cvb .cbc-rules h4{
+  margin:0 0 4px; /* petit espace dessous */
+  font-size:.9rem; /* taille */
+}
+.cvb .cbc-rules pre{
+  font-size:.82rem; /* taille */
+  background:transparent; /* pas de fond */
+  padding:0; /* pas d'espace intérieur */
+  white-space:pre-wrap; /* conserve les retours à la ligne MAIS coupe les lignes trop longues */
+}
+.cvb .cbc-tip{
+  font-size:.88rem; /* petit */
+  margin-top:10px; /* espace au-dessus */
+}

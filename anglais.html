@@ -1,119 +1,227 @@
 <!DOCTYPE html>
+<!-- ============================================================
+     COMMENT LIRE UN FICHIER HTML (à lire une fois) :
+     Le HTML décrit le CONTENU de la page avec des "balises" entre < >.
+       <balise> ... </balise> : la 1re ouvre, la 2e (avec /) ferme. Le texte au milieu est le contenu.
+       attribut="valeur"      : un réglage placé dans la balise ouvrante (ex : href="page.html").
+       class="nom"            : étiquette qui relie l'élément à un style du fichier style.css.
+       id="nom"               : nom UNIQUE d'un élément (utilisé par les liens # et par le JavaScript).
+     Un commentaire HTML s'écrit comme celui-ci : il est invisible sur la page.
+     ============================================================ -->
+<!-- Ligne 1 ci-dessus (DOCTYPE) : dit au navigateur "ceci est une page HTML moderne". Elle doit rester tout en haut. -->
+<!-- <html> = balise qui contient TOUTE la page ; lang="fr" = la page est écrite en français (utile aux lecteurs d'écran et aux traducteurs) -->
 <html lang="fr">
+<!-- <head> = l'"en-tête technique" : informations invisibles sur la page (titre d'onglet, styles...) -->
 <head>
+  <!-- <meta charset="UTF-8"> = alphabet utilisé : UTF-8 permet les accents et symboles (é, —, ☰) -->
   <meta charset="UTF-8">
+  <!-- <meta name="viewport" ...> = sur téléphone, la page prend la largeur de l'écran (width=device-width) et n'est pas zoomée au départ (initial-scale=1) -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- <title> = le texte affiché dans l'ONGLET du navigateur : modifie-le entre les balises -->
   <title>Anglais — BTS SIO</title>
+  <!-- <link rel="icon"> = la petite icône de l'onglet ; href = le fichier utilisé (favicon.ico) -->
   <link rel="icon" href="favicon.ico">
+  <!-- <link rel="stylesheet"> = branche un fichier de styles ; href = son emplacement (css/style.css = apparence de tout le site) -->
   <link rel="stylesheet" href="css/style.css">
+<!-- </head> ferme l'en-tête technique -->
 </head>
+<!-- <body> = tout ce qui est VISIBLE sur la page ; class="anglais" = choisit la couleur de la matière (voir style.css) -->
 <body class="anglais">
   <!-- L'en-tête et le menu sont ajoutés automatiquement par js/script.js -->
 
+  <!-- <main> = le contenu principal de la page -->
   <main>
+    <!-- <h1> = le grand titre de la page : « Anglais » -->
     <h1>Anglais</h1>
+    <!-- Paragraphe d'introduction (class="intro" = centré et gris) : « Anglais : vocabulaire, grammaire, expressions et documents. » -->
     <p class="intro">Anglais : vocabulaire, grammaire, expressions et documents.</p>
 
+    <!-- <section> = une grande partie de la page -->
     <section>
+      <!-- <h2> = titre de la section (modifie le texte) : « Entrainement » -->
       <h2>Entrainement</h2>
       <!-- AJOUTER LES COURS ICI (copie le bloc <article> ci-dessous) -->
+      <!-- <article> = un bloc de cours ; class="course" = style cours ; "vide" = cadre en pointillés (à enlever quand le bloc contient un vrai cours) -->
       <article class="course vide">
+        <!-- <h3> = titre du cours (niveau 3) : « Entraine toi ici ». <a href="..."> = LIEN : href contient l'adresse, target="_blank" ouvre un nouvel onglet, rel="noopener" sécurise ce nouvel onglet, et le texte entre <a> et </a> est le texte cliquable. -->
         <h3><a href="https://riwanei.github.io/English-Leveling.com/" target="_blank">Entraine toi ici</a></h3>
+        <!-- <p> = un paragraphe : « Ceci est un site développé par Riwane.… ». Les mots entre <em> et </em> sont en italique. -->
         <p>Ceci est un site développé par Riwane. Il reprend les concepts du light novel <em>Solo Leveling</em>, adaptés à l’apprentissage de l’anglais. Duolingo n’a qu’à bien se tenir !</p>
+      <!-- </article> ferme le bloc de cours -->
       </article>
+    <!-- </section> ferme la partie -->
     </section>
 
+    <!-- <section> = une grande partie de la page -->
     <section>
+      <!-- <h2> = titre de la section (modifie le texte) : « Grammaire » -->
       <h2>Grammaire</h2>
       <!-- AJOUTER LES COURS ICI (copie le bloc <article> ci-dessous) -->
+      <!-- <article> = un bloc de cours ; class="course" = style cours ; "vide" = cadre en pointillés (à enlever quand le bloc contient un vrai cours) -->
       <article class="course vide">
+        <!-- <h3> = titre du cours (niveau 3) : « À compléter ». -->
         <h3>À compléter</h3>
+        <!-- <p> = un paragraphe : « Aucun cours pour le moment. ». -->
         <p>Aucun cours pour le moment.</p>
+      <!-- </article> ferme le bloc de cours -->
       </article>
+    <!-- </section> ferme la partie -->
     </section>
 
+    <!-- <section> = une grande partie de la page -->
     <section>
+      <!-- <h2> = titre de la section (modifie le texte) : « Expressions » -->
       <h2>Expressions</h2>
       <!-- AJOUTER LES COURS ICI (copie le bloc <article> ci-dessous) -->
+      <!-- <article> = un bloc de cours ; class="course" = style cours ; "vide" = cadre en pointillés (à enlever quand le bloc contient un vrai cours) -->
       <article class="course vide">
+        <!-- <h3> = titre du cours (niveau 3) : « À compléter ». -->
         <h3>À compléter</h3>
+        <!-- <p> = un paragraphe : « Aucun cours pour le moment. ». -->
         <p>Aucun cours pour le moment.</p>
+      <!-- </article> ferme le bloc de cours -->
       </article>
+    <!-- </section> ferme la partie -->
     </section>
 
+    <!-- <section> = une grande partie de la page -->
     <section>
+      <!-- <h2> = titre de la section (modifie le texte) : « Cours et documents » -->
       <h2>Cours et documents</h2>
       <!-- AJOUTER LES COURS ICI (copie le bloc <article> ci-dessous) -->
+      <!-- <article> = un bloc de cours ; class="course" = style cours ; "vide" = cadre en pointillés (à enlever quand le bloc contient un vrai cours) -->
       <article class="course vide">
+        <!-- <h3> = titre du cours (niveau 3) : « À compléter ». -->
         <h3>À compléter</h3>
+        <!-- <p> = un paragraphe : « Aucun cours pour le moment. ». -->
         <p>Aucun cours pour le moment.</p>
+      <!-- </article> ferme le bloc de cours -->
       </article>
+    <!-- </section> ferme la partie -->
     </section>
 
+    <!-- <section> = une grande partie de la page -->
     <section>
+      <!-- <h2> = titre de la section (modifie le texte) : « Méthode épreuves » -->
       <h2>Méthode épreuves</h2>
       <!-- AJOUTER LES COURS ICI (copie le bloc <article> ci-dessous) -->
+      <!-- <article> = un bloc de cours ; class="course" = style cours -->
       <article class="course">
+        <!-- <h3> = titre du cours (niveau 3) : « Anglais — Réussir l'épreuve écrite - Compte… ». -->
         <h3>Anglais — Réussir l'épreuve écrite - Compte rendu et expression écrite </h3>
+        <!-- <p class="source"> = ligne de source (class="source" = centrée et grise) : « Version raccourcie — voir la version longue ». <a href="..."> = LIEN : href contient l'adresse, target="_blank" ouvre un nouvel onglet, rel="noopener" sécurise ce nouvel onglet, et le texte entre <a> et </a> est le texte cliquable. -->
         <p class="source">Version raccourcie — <a href="https://ystor.org/preparation-a-lepreuve-ecrite-danglaisbts-mco-et-sio/" target="_blank" rel="noopener">voir la version longue</a></p>
+        <!-- <h4> = sous-titre dans le cours (affiché en couleur) : « Avant de commencer » -->
         <h4>Avant de commencer</h4>
+        <!-- <p> = un paragraphe : « L'épreuve écrite d'anglais repose surtout sur une… ». Les mots entre <strong> et </strong> sont en GRAS. -->
         <p>L'épreuve écrite d'anglais repose surtout sur une <strong>méthode</strong>, pas sur du par cœur. Elle comporte deux exercices : résumer un article anglais <strong>en français</strong>, puis écrire un texte <strong>en anglais</strong> (essai ou email).</p>
+        <!-- <p> = un paragraphe : « À vérifier : la durée, les coefficients… ». Les mots entre <strong> et </strong> sont en GRAS. -->
         <p><strong>À vérifier :</strong> la durée, les coefficients et le barème changent d'un BTS à l'autre. La page qui m'a servi de base parlait du BTS MCO. Pour le BTS SIO, consulte le référentiel officiel et la consigne de ton sujet : c'est eux qui font foi.</p>
  
+        <!-- <h4> = sous-titre dans le cours (affiché en couleur) : « 1. Le compte rendu en français » -->
         <h4>1. Le compte rendu en français</h4>
+        <!-- <p> = un paragraphe : « Le but : rendre en français les… ». Les mots entre <strong> et </strong> sont en GRAS. -->
         <p><strong>Le but :</strong> rendre en français les idées essentielles d'un article anglais, en environ 200 mots (la consigne donne une marge, souvent ± 10 %, soit 180 à 220 mots). Pas de notes en style télégraphique, pas de citations, pas de traduction mot à mot.</p>
+        <!-- <ol> = liste NUMÉROTÉE (ordered list) : chaque <li> reçoit un numéro automatique -->
         <ol>
+          <!-- <li> = un élément de liste (numéroté) : « Première lecture : repère le sujet et… ». Les mots entre <strong> et </strong> sont en GRAS. -->
           <li><strong>Première lecture :</strong> repère le sujet et la problématique, souvent dans le titre ou le premier paragraphe.</li>
+          <!-- <li> = un élément de liste (numéroté) : « Deuxième lecture : relève au brouillon Who,… ». Les mots entre <strong> et </strong> sont en GRAS. Les mots entre <em> et </em> sont en italique. -->
           <li><strong>Deuxième lecture :</strong> relève au brouillon <em>Who, Where, When, What, Why, How</em> (qui, où, quand, quoi, pourquoi, comment).</li>
+          <!-- <li> = un élément de liste (numéroté) : « Tri des idées : garde l'essentiel, supprime… ». Les mots entre <strong> et </strong> sont en GRAS. -->
           <li><strong>Tri des idées :</strong> garde l'essentiel, supprime les détails, ordonne les idées par importance ou dans l'ordre du texte.</li>
+          <!-- <li> = un élément de liste (numéroté) : « Rédaction au brouillon : reformule avec tes… ». Les mots entre <strong> et </strong> sont en GRAS. -->
           <li><strong>Rédaction au brouillon :</strong> reformule avec tes propres mots, avec des mots de liaison et des paragraphes.</li>
+          <!-- <li> = un élément de liste (numéroté) : « Relecture : deux fois, pour l'orthographe, la… ». Les mots entre <strong> et </strong> sont en GRAS. -->
           <li><strong>Relecture :</strong> deux fois, pour l'orthographe, la grammaire et la cohérence avec le texte (ne dis rien que l'article ne dit pas).</li>
+          <!-- <li> = un élément de liste (numéroté) : « Comptage des mots, puis recopie au propre. ». Les mots entre <strong> et </strong> sont en GRAS. -->
           <li><strong>Comptage des mots, puis recopie au propre.</strong></li>
+        <!-- </ol> ferme la liste numérotée -->
         </ol>
  
+        <!-- <h4> = sous-titre dans le cours (affiché en couleur) : « Structure attendue » -->
         <h4>Structure attendue</h4>
+        <!-- <ul> = liste À PUCES (unordered list) : chaque <li> reçoit une puce -->
         <ul>
+          <!-- <li> = un élément de liste (à puce) : « Introduction (environ 30 mots) : la date,… ». Les mots entre <strong> et </strong> sont en GRAS. -->
           <li><strong>Introduction (environ 30 mots) :</strong> la date, la source (souvent à souligner), le thème de l'article. Pas de problématique à poser sous forme de question.</li>
+          <!-- <li> = un élément de liste (à puce) : « Développement : deux ou trois paragraphes d'environ… ». Les mots entre <strong> et </strong> sont en GRAS. -->
           <li><strong>Développement :</strong> deux ou trois paragraphes d'environ 35 à 70 mots, chacun avec un alinéa.</li>
+          <!-- <li> = un élément de liste (à puce) : « Conclusion (environ 30 mots) : celle de… ». Les mots entre <strong> et </strong> sont en GRAS. -->
           <li><strong>Conclusion (environ 30 mots) :</strong> celle de l'article, sans ouverture ni avis personnel, sauf si la consigne le demande.</li>
+        <!-- </ul> ferme la liste à puces -->
         </ul>
+        <!-- <p> = un paragraphe : « Détails de présentation : pas de «… ». Les mots entre <strong> et </strong> sont en GRAS. -->
         <p><strong>Détails de présentation :</strong> pas de « je », pas de titres du type « Partie 1 », écriture soignée, et le nombre total de mots indiqué à la fin comme le demande le sujet.</p>
+        <!-- <p> = un paragraphe : « À vérifier : les règles de comptage… ». Les mots entre <strong> et </strong> sont en GRAS. -->
         <p><strong>À vérifier :</strong> les règles de comptage (par exemple, un nombre compte pour un mot, « c'est » en compte deux) sont des conventions courantes. Relis la consigne de ton sujet pour confirmer.</p>
 
+        <!-- <h4> = sous-titre dans le cours (affiché en couleur) : « 2. L'expression écrite en anglais » -->
         <h4>2. L'expression écrite en anglais</h4>
+        <!-- <p> = un paragraphe : « Tu écris un essai ou un email… ». -->
         <p>Tu écris un essai ou un email d'au moins environ 200 mots (vérifie le nombre dans la consigne). Les critères qui comptent en général :</p>
+        <!-- <ul> = liste À PUCES (unordered list) : chaque <li> reçoit une puce -->
         <ul>
+          <!-- <li> = un élément de liste (à puce) : « respecter la consigne (sujet, destinataire, type de… ». -->
           <li>respecter la consigne (sujet, destinataire, type de texte) ;</li>
+          <!-- <li> = un élément de liste (à puce) : « atteindre la longueur demandée ; ». -->
           <li>atteindre la longueur demandée ;</li>
+          <!-- <li> = un élément de liste (à puce) : « employer un vocabulaire varié et un registre… ». -->
           <li>employer un vocabulaire varié et un registre courant à soutenu, sans répéter les mêmes mots ;</li>
+          <!-- <li> = un élément de liste (à puce) : « utiliser des connecteurs logiques et organiser le… ». -->
           <li>utiliser des connecteurs logiques et organiser le texte en paragraphes ;</li>
+          <!-- <li> = un élément de liste (à puce) : « écrire correctement : grammaire, conjugaison, orthographe, syntaxe. ». -->
           <li>écrire correctement : grammaire, conjugaison, orthographe, syntaxe.</li>
+        <!-- </ul> ferme la liste à puces -->
         </ul>
+        <!-- <p> = un paragraphe : « Des phrases complexes (conditionnel, present perfect, subordonnées)… ». Les mots entre <em> et </em> sont en italique. -->
         <p>Des phrases complexes (conditionnel, <em>present perfect</em>, subordonnées) rapportent plus que des phrases toutes simples.</p>
+        <!-- <p> = un paragraphe : « Connecteurs utiles : first of all, then,… ». Les mots entre <strong> et </strong> sont en GRAS. Les mots entre <em> et </em> sont en italique. -->
         <p><strong>Connecteurs utiles :</strong> <em>first of all, then, after that, meanwhile, moreover, in addition, however, although, despite, therefore, as a result, on the other hand, in conclusion</em>.</p>
 
+        <!-- <h4> = sous-titre dans le cours (affiché en couleur) : « 3. Écrire un email professionnel » -->
         <h4>3. Écrire un email professionnel</h4>
+        <!-- <p> = un paragraphe : « Quel que soit ton niveau, garde cette… ». -->
         <p>Quel que soit ton niveau, garde cette structure :</p>
+        <!-- <ol> = liste NUMÉROTÉE (ordered list) : chaque <li> reçoit un numéro automatique -->
         <ol>
+          <!-- <li> = un élément de liste (numéroté) : « Objet (Subject) : court et précis (Request… ». Les mots entre <strong> et </strong> sont en GRAS. Les mots entre <em> et </em> sont en italique. -->
           <li><strong>Objet (<em>Subject</em>) :</strong> court et précis (<em>Request for a quote</em>).</li>
+          <!-- <li> = un élément de liste (numéroté) : « Salutation : Dear Mr Smith, ou Dear… ». Les mots entre <strong> et </strong> sont en GRAS. Les mots entre <em> et </em> sont en italique. -->
           <li><strong>Salutation :</strong> <em>Dear Mr Smith,</em> ou <em>Dear Sir or Madam,</em> si tu ne connais pas le nom.</li>
+          <!-- <li> = un élément de liste (numéroté) : « Introduction : pourquoi tu écris (I am… ». Les mots entre <strong> et </strong> sont en GRAS. Les mots entre <em> et </em> sont en italique. -->
           <li><strong>Introduction :</strong> pourquoi tu écris (<em>I am writing to…</em>).</li>
+          <!-- <li> = un élément de liste (numéroté) : « Corps : les informations principales, puis tes… ». Les mots entre <strong> et </strong> sont en GRAS. -->
           <li><strong>Corps :</strong> les informations principales, puis tes questions ou demandes.</li>
+          <!-- <li> = un élément de liste (numéroté) : « Conclusion : ce que tu attends (I… ». Les mots entre <strong> et </strong> sont en GRAS. Les mots entre <em> et </em> sont en italique. -->
           <li><strong>Conclusion :</strong> ce que tu attends (<em>I look forward to your reply.</em>).</li>
+          <!-- <li> = un élément de liste (numéroté) : « Formule de politesse : Yours faithfully, après… ». Les mots entre <strong> et </strong> sont en GRAS. Les mots entre <em> et </em> sont en italique. -->
           <li><strong>Formule de politesse :</strong> <em>Yours faithfully,</em> après <em>Dear Sir or Madam</em> ; <em>Yours sincerely,</em> après <em>Dear Mr Smith</em> ; <em>Kind regards,</em> pour un ton plus courant.</li>
+          <!-- <li> = un élément de liste (numéroté) : « Signature : ton nom et, si besoin,… ». Les mots entre <strong> et </strong> sont en GRAS. -->
           <li><strong>Signature :</strong> ton nom et, si besoin, ta fonction.</li>
+        <!-- </ol> ferme la liste numérotée -->
         </ol>
 
+        <!-- <h4> = sous-titre dans le cours (affiché en couleur) : « Monter en niveau, étape par étape » -->
         <h4>Monter en niveau, étape par étape</h4>
+        <!-- <ul> = liste À PUCES (unordered list) : chaque <li> reçoit une puce -->
         <ul>
+          <!-- <li> = un élément de liste (à puce) : « Simple (A1-A2) : phrases courtes, I would… ». Les mots entre <strong> et </strong> sont en GRAS. Les mots entre <em> et </em> sont en italique. -->
           <li><strong>Simple (A1-A2) :</strong> phrases courtes, <em>I would like…</em>, <em>Can you send me…, please?</em></li>
+          <!-- <li> = un élément de liste (à puce) : « Intermédiaire (B1) : I am writing to…,… ». Les mots entre <strong> et </strong> sont en GRAS. Les mots entre <em> et </em> sont en italique. -->
           <li><strong>Intermédiaire (B1) :</strong> <em>I am writing to…</em>, <em>Could you please…?</em>, plusieurs idées bien reliées.</li>
+          <!-- <li> = un élément de liste (à puce) : « Avancé (B2) : I would be grateful… ». Les mots entre <strong> et </strong> sont en GRAS. Les mots entre <em> et </em> sont en italique. -->
           <li><strong>Avancé (B2) :</strong> <em>I would be grateful if you could…</em>, <em>Please find attached…</em>, ton fluide et précis.</li>
+          <!-- <li> = un élément de liste (à puce) : « Très avancé (C1) : I would appreciate… ». Les mots entre <strong> et </strong> sont en GRAS. Les mots entre <em> et </em> sont en italique. -->
           <li><strong>Très avancé (C1) :</strong> <em>I would appreciate it if…</em>, <em>Should you require any further information…</em>, nuances et formules plus soutenues.</li>
+        <!-- </ul> ferme la liste à puces -->
         </ul>
+        <!-- <p> = un paragraphe : « Un bon objectif pour une épreuve de… ». -->
         <p>Un bon objectif pour une épreuve de BTS : viser le niveau B2, avec au moins deux phrases complexes et quelques expressions formelles, sans traduire mot à mot du français.</p>
 
+        <!-- <h4> = sous-titre dans le cours (affiché en couleur) : « Exemple d'email (niveau B2, contexte informatique) » -->
         <h4>Exemple d'email (niveau B2, contexte informatique)</h4>
+        <!-- <pre> = bloc de texte affiché TEL QUEL (espaces et retours à la ligne conservés), ici l'exemple d'email ; style="..." = réglages locaux : white-space: pre-wrap (les lignes longues passent à la ligne) et overflow-wrap: anywhere (un mot trop long peut être coupé). Les lignes suivantes jusqu'à </pre> sont le texte de l'email : on ne peut pas y mettre de commentaire sans l'afficher, donc on n'en met pas. -->
         <pre style="white-space: pre-wrap; overflow-wrap: anywhere;">Subject: Request for a quote – server maintenance
 
 Dear Sir or Madam,
@@ -133,39 +241,70 @@ Yours faithfully,
 Alex Martin
 IT Technician</pre>
 
+        <!-- <h4> = sous-titre dans le cours (affiché en couleur) : « Erreurs fréquentes » -->
         <h4>Erreurs fréquentes</h4>
+        <!-- <ul> = liste À PUCES (unordered list) : chaque <li> reçoit une puce -->
         <ul>
+          <!-- <li> = un élément de liste (à puce) : « « I want information » est trop… ». Les mots entre <em> et </em> sont en italique. -->
           <li>« <em>I want information</em> » est trop direct. Écris plutôt <em>I would like some information</em>.</li>
+          <!-- <li> = un élément de liste (à puce) : « « Send me… » est un ordre.… ». Les mots entre <em> et </em> sont en italique. -->
           <li>« <em>Send me…</em> » est un ordre. Écris plutôt <em>Could you please send me…</em></li>
+          <!-- <li> = un élément de liste (à puce) : « « Hi! » est trop familier. Écris… ». Les mots entre <em> et </em> sont en italique. -->
           <li>« <em>Hi!</em> » est trop familier. Écris plutôt <em>Dear…</em></li>
+          <!-- <li> = un élément de liste (à puce) : « « Dear Sir or Madam » se… ». Les mots entre <em> et </em> sont en italique. -->
           <li>« <em>Dear Sir or Madam</em> » se termine par <em>Yours faithfully</em>, pas par <em>Yours sincerely</em>.</li>
+          <!-- <li> = un élément de liste (à puce) : « Traduire mot à mot du français donne… ». -->
           <li>Traduire mot à mot du français donne souvent des phrases fausses : pense directement en anglais.</li>
+        <!-- </ul> ferme la liste à puces -->
         </ul>
 
+        <!-- <h4> = sous-titre dans le cours (affiché en couleur) : « Checklist avant de rendre » -->
         <h4>Checklist avant de rendre</h4>
+        <!-- <ul> = liste À PUCES (unordered list) : chaque <li> reçoit une puce -->
         <ul>
+          <!-- <li> = un élément de liste (à puce) : « J'ai relu la consigne : type de… ». -->
           <li>J'ai relu la consigne : type de texte, destinataire, nombre de mots.</li>
+          <!-- <li> = un élément de liste (à puce) : « Mon texte a une introduction, des paragraphes… ». -->
           <li>Mon texte a une introduction, des paragraphes et une conclusion.</li>
+          <!-- <li> = un élément de liste (à puce) : « J'ai utilisé des connecteurs et du vocabulaire… ». -->
           <li>J'ai utilisé des connecteurs et du vocabulaire varié.</li>
+          <!-- <li> = un élément de liste (à puce) : « Je me suis relu pour l'orthographe, la… ». -->
           <li>Je me suis relu pour l'orthographe, la grammaire et le ton.</li>
+          <!-- <li> = un élément de liste (à puce) : « Pour le compte rendu : je n'ai… ». -->
           <li>Pour le compte rendu : je n'ai ni cité ni traduit le texte, et j'ai indiqué le nombre de mots.</li>
+        <!-- </ul> ferme la liste à puces -->
         </ul>
 
+        <!-- <h4> = sous-titre dans le cours (affiché en couleur) : « S'entraîner » -->
         <h4>S'entraîner</h4>
+        <!-- <ul> = liste À PUCES (unordered list) : chaque <li> reçoit une puce -->
         <ul>
+          <!-- <li> = un élément de liste (à puce) : « Compte rendu : prends un article récent… ». Les mots entre <strong> et </strong> sont en GRAS. -->
           <li><strong>Compte rendu :</strong> prends un article récent d'un média anglophone sur la technologie ou l'entreprise, puis résume-le en français en 200 mots.</li>
+          <!-- <li> = un élément de liste (à puce) : « Email : Your company's website has been… ». Les mots entre <strong> et </strong> sont en GRAS. Les mots entre <em> et </em> sont en italique. -->
           <li><strong>Email :</strong> <em>Your company's website has been down for two hours. Write to your hosting provider.</em></li>
+          <!-- <li> = un élément de liste (à puce) : « Essai : Should companies let employees use… ». Les mots entre <strong> et </strong> sont en GRAS. Les mots entre <em> et </em> sont en italique. -->
           <li><strong>Essai :</strong> <em>Should companies let employees use AI tools at work? Give your opinion.</em></li>
+          <!-- <li> = un élément de liste (à puce) : « Refais ensuite chaque exercice en visant un… ». -->
           <li>Refais ensuite chaque exercice en visant un niveau de langue plus élevé.</li>
+        <!-- </ul> ferme la liste à puces -->
         </ul>
 
+        <!-- <p> = un paragraphe : « Fiche reformulée et abrégée à partir de… ». Les mots entre <em> et </em> sont en italique. -->
         <p><em>Fiche reformulée et abrégée à partir de la page « Préparation à l'épreuve écrite d'anglais » du site Ystor (ystor.org). Les annales officielles du BTS restent la référence.</em></p>
+      <!-- </article> ferme le bloc de cours -->
       </article>
+    <!-- </section> ferme la partie -->
     </section>
 
+  <!-- </main> ferme le contenu principal -->
   </main>
 
+  <!-- <footer> = le pied de page. class="site-footer" = son style. © = symbole copyright. <br> = retour à la ligne. Modifie le texte librement. -->
   <footer class="site-footer">© 2026 Mon carnet de cours — BTS SIO. Tous droits réservés.<br>By Denma (Oscar c'est mon site pas le tien)</footer>
+  <!-- <script src="js/script.js"> = charge et exécute ce fichier JavaScript (à garder en bas de page) -->
   <script src="js/script.js"></script>
+<!-- </body> ferme le contenu visible -->
 </body>
+<!-- </html> ferme la page entière -->
 </html>

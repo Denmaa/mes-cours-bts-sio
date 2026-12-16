@@ -1,167 +1,376 @@
 /* ==========================================================
-   STYLE.CSS — Carnet de cours BTS SIO
+   STYLE.CSS — Carnet de cours BTS SIO (VERSION COMMENTÉE)
+
+   COMMENT LIRE UN FICHIER CSS (à lire une fois, c'est la clé de tout) :
+   Le CSS décrit L'APPARENCE des éléments de la page (couleurs, tailles, espaces).
+   Une "règle" CSS a toujours cette forme :
+       sélecteur {            <- QUI est concerné (ex : "h1" = tous les titres h1)
+         propriété: valeur;   <- QUOI changer et COMMENT (ex : "color: red;")
+       }
+   - Le point-virgule ; termine chaque ligne de réglage.
+   - Les accolades { } entourent les réglages d'une règle.
+   - Un sélecteur qui commence par un point (.carte) vise les éléments qui ont class="carte".
+   - Un sélecteur qui commence par # (#menu) vise l'élément qui a id="menu".
+   - Les valeurs "px" = pixels, "rem" = taille relative à la police, "%" = pourcentage.
+   - Une couleur s'écrit en code hexadécimal (#ff0000 = rouge) ou avec un nom (white).
+   - var(--nom) = "va chercher la valeur enregistrée sous ce nom" (voir :root plus bas).
+   - Tout ce qui est écrit dans un bloc comme celui-ci (slash-étoile au début, étoile-slash à la fin) est un commentaire : l'ordinateur l'ignore.
    Pour changer les couleurs : modifie les variables ci-dessous.
    ========================================================== */
+
+/* :root = l'élément le plus haut de la page ; on y range les "variables" réutilisables partout */
 :root {
+  /* --fond : nom de la variable ; #f4f6f9 : un gris très clair, couleur de fond de la page */
   --fond: #f4f6f9;
+  /* --carte : couleur de fond des cartes et blocs (blanc) */
   --carte: #ffffff;
+  /* --texte : couleur du texte principal (bleu très foncé) */
   --texte: #1d2433;
+  /* --texte-doux : couleur du texte secondaire (gris) */
   --texte-doux: #5a6475;
+  /* --bordure : couleur des traits fins autour des blocs (gris clair) */
   --bordure: #dde2ea;
+  /* --accent : couleur "vedette" (liens, bordures colorées) ; bleu par défaut (accueil) */
   --accent: #3345b8;          /* couleur par défaut (accueil) */
+  /* --accent-clair : version très pâle de la couleur vedette (fonds au survol) */
   --accent-clair: #e8ebfa;
+  /* --rayon : arrondi des coins ; 10px = coins légèrement arrondis (0 = coins carrés) */
   --rayon: 10px;
+  /* --largeur-menu : largeur du menu qui glisse depuis la gauche */
   --largeur-menu: 280px;
+/* fin des variables */
 }
 /* Une couleur par page : ajoute une ligne pour une nouvelle matière */
+/* body.cejm = le <body class="cejm"> : on redéfinit les 2 couleurs vedettes pour la page CEJM (rouge brique) */
 body.cejm         { --accent: #a3412b; --accent-clair: #f8e9e4; }
+/* Page Math : vert */
 body.math         { --accent: #1f6f5c; --accent-clair: #e1f2ed; }
+/* Page Informatique : bleu */
 body.informatique { --accent: #3345b8; --accent-clair: #e8ebfa; }
+/* Page Culture G : ocre/doré */
 body.culture-g    { --accent: #8a5a00; --accent-clair: #f7edd6; }
+/* Page Anglais : violet */
 body.anglais      { --accent: #7b3fa0; --accent-clair: #f0e7f6; }
+/* Page Déposer un cours : turquoise */
 body.depose       { --accent: #0e7490; --accent-clair: #e0f2f6; }
 
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
-body {
-  margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  line-height: 1.65;
-  color: var(--texte);
-  background: var(--fond);
+/* * = TOUS les éléments de la page */
+* { box-sizing: border-box; } /* border-box : la largeur d'un bloc inclut ses marges intérieures et sa bordure (plus simple à calculer) */
+/* html = la page entière */
+html {
+  scroll-behavior: smooth; /* quand on clique sur un lien interne (#section), la page défile en douceur */
+  scroll-padding-top: 5rem; /* on s'arrête 5rem plus haut pour que l'en-tête collant ne cache pas le titre */
 }
-a { color: var(--accent); }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+/* body = tout le contenu visible de la page */
+body {
+  margin: 0; /* supprime l'espace vide que le navigateur met autour de la page */
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; /* police : on essaie la 1re, sinon la 2e... sinon une police sans empattement */
+  line-height: 1.65; /* hauteur de ligne = 1,65 fois la taille du texte (texte aéré) */
+  color: var(--texte); /* couleur du texte = la variable --texte définie plus haut */
+  background: var(--fond); /* couleur de fond = la variable --fond */
+}
+/* a = tous les liens */
+a { color: var(--accent); } /* les liens prennent la couleur vedette de la page */
+/* :focus-visible = un élément sélectionné au clavier (touche Tab) */
+:focus-visible {
+  outline: 3px solid var(--accent); /* trait de contour de 3px, plein, couleur vedette : on voit où on est au clavier */
+  outline-offset: 2px; /* le contour est décalé de 2px vers l'extérieur */
+}
 
 /* ---------- En-tête ---------- */
+/* .site-header = la barre du haut (créée par script.js) */
 .site-header {
-  position: sticky; top: 0; z-index: 20;
-  display: flex; align-items: center; gap: 1rem;
-  padding: .75rem 1.25rem;
-  background: var(--carte);
-  border-bottom: 3px solid var(--accent);
+  position: sticky; /* la barre "colle" en haut de l'écran quand on descend */
+  top: 0; /* elle colle tout en haut (0px de distance) */
+  z-index: 20; /* ordre d'empilement : plus grand = passe devant les autres éléments */
+  display: flex; /* range les éléments enfants côte à côte (en ligne) */
+  align-items: center; /* centre les enfants verticalement */
+  gap: 1rem; /* espace de 1rem entre les enfants */
+  padding: .75rem 1.25rem; /* espace INTÉRIEUR : .75rem haut/bas, 1.25rem gauche/droite */
+  background: var(--carte); /* fond blanc */
+  border-bottom: 3px solid var(--accent); /* trait coloré de 3px sous la barre */
 }
+/* .menu-btn = les boutons carrés ☰ et ✕ */
 .menu-btn {
-  font: inherit; font-size: 1.4rem; line-height: 1;
-  width: 2.75rem; height: 2.75rem;
-  border: 1px solid var(--bordure); border-radius: var(--rayon);
-  background: var(--carte); color: var(--texte); cursor: pointer;
-  transition: background .2s;
+  font: inherit; /* le bouton reprend la police du reste de la page */
+  font-size: 1.4rem; /* taille du symbole */
+  line-height: 1; /* hauteur de ligne = 1 fois la taille (pas d'espace en trop) */
+  width: 2.75rem; /* largeur du bouton */
+  height: 2.75rem; /* hauteur du bouton (= largeur : il est carré) */
+  border: 1px solid var(--bordure); /* fin trait gris autour */
+  border-radius: var(--rayon); /* coins arrondis */
+  background: var(--carte); /* fond blanc */
+  color: var(--texte); /* couleur du symbole */
+  cursor: pointer; /* la souris devient une petite main au survol */
+  transition: background .2s; /* le changement de fond dure 0,2 seconde (effet doux) */
 }
-.menu-btn:hover { background: var(--accent-clair); }
-.site-title { font-weight: 700; text-decoration: none; color: var(--texte); }
+/* :hover = quand la souris est posée dessus */
+.menu-btn:hover { background: var(--accent-clair); } /* fond coloré pâle au survol */
+/* .site-title = le lien "Mes cours — BTS SIO" dans l'en-tête */
+.site-title {
+  font-weight: 700; /* 700 = gras */
+  text-decoration: none; /* enlève le soulignement des liens */
+  color: var(--texte); /* couleur du texte normal (pas la couleur des liens) */
+}
 
 /* ---------- Menu qui s'ouvre depuis la gauche ---------- */
+/* .menu = le panneau latéral */
 .menu {
-  position: fixed; top: 0; left: 0; z-index: 40;
-  width: var(--largeur-menu); max-width: 85vw; height: 100%;
-  padding: 1.25rem;
-  background: var(--carte);
-  box-shadow: 4px 0 24px rgba(20, 30, 50, .15);
-  transform: translateX(-100%);
-  visibility: hidden;
-  transition: transform .3s ease, visibility 0s linear .3s;
+  position: fixed; /* fixe à l'écran, il ne bouge pas quand on défile */
+  top: 0; /* collé en haut */
+  left: 0; /* collé à gauche */
+  z-index: 40; /* passe devant l'en-tête (20) et le voile sombre (30) */
+  width: var(--largeur-menu); /* largeur = variable (280px) */
+  max-width: 85vw; /* mais jamais plus de 85% de la largeur de l'écran (vw = largeur de l'écran) */
+  height: 100%; /* hauteur = toute la hauteur de l'écran */
+  padding: 1.25rem; /* espace intérieur */
+  background: var(--carte); /* fond blanc */
+  box-shadow: 4px 0 24px rgba(20, 30, 50, .15); /* ombre : décalée de 4px à droite, floue 24px, bleu foncé très transparent (.15 = 15%) */
+  transform: translateX(-100%); /* le panneau est poussé à gauche de sa propre largeur = caché hors écran */
+  visibility: hidden; /* invisible (et non cliquable) quand fermé */
+  transition: transform .3s ease, visibility 0s linear .3s; /* animation de 0,3 s ; "visibility" bascule seulement à la fin pour ne pas couper l'animation */
 }
-.menu.ouvert { transform: translateX(0); visibility: visible; transition: transform .3s ease; }
-.menu-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
-.menu-top strong { font-size: 1.1rem; }
-.menu ul { list-style: none; margin: 0; padding: 0; }
+/* .menu.ouvert = le menu quand le script lui ajoute la classe "ouvert" */
+.menu.ouvert {
+  transform: translateX(0); /* revient à sa place = visible à l'écran */
+  visibility: visible; /* redevient visible */
+  transition: transform .3s ease; /* animation d'ouverture de 0,3 s */
+}
+/* .menu-top = ligne du haut du menu (titre "Menu" + bouton ✕) */
+.menu-top {
+  display: flex; /* éléments côte à côte */
+  justify-content: space-between; /* un à gauche, un à droite */
+  align-items: center; /* centrés verticalement */
+  margin-bottom: 1rem; /* espace EXTÉRIEUR sous la ligne */
+}
+.menu-top strong { font-size: 1.1rem; } /* le mot "Menu" est un peu plus grand */
+/* ul = liste à puces */
+.menu ul {
+  list-style: none; /* enlève les puces */
+  margin: 0; /* enlève l'espace extérieur */
+  padding: 0; /* enlève le retrait à gauche */
+}
+/* .menu a = les liens du menu */
 .menu a {
-  display: block; padding: .7rem .9rem; margin-bottom: .25rem;
-  border-radius: var(--rayon); text-decoration: none; color: var(--texte);
-  border-left: 4px solid transparent;
+  display: block; /* chaque lien occupe toute la largeur (un par ligne) */
+  padding: .7rem .9rem; /* espace intérieur : haut/bas .7rem, gauche/droite .9rem */
+  margin-bottom: .25rem; /* petit espace sous chaque lien */
+  border-radius: var(--rayon); /* coins arrondis */
+  text-decoration: none; /* pas de soulignement */
+  color: var(--texte); /* couleur du texte normal */
+  border-left: 4px solid transparent; /* trait de 4px à gauche, invisible (réservé pour la page active) */
 }
-.menu a:hover { background: var(--accent-clair); }
-.menu a[aria-current="page"] { font-weight: 700; background: var(--accent-clair); border-left-color: var(--accent); }
+.menu a:hover { background: var(--accent-clair); } /* fond pâle au survol */
+/* [aria-current="page"] = le lien qui a cet attribut = la page où l'on se trouve */
+.menu a[aria-current="page"] {
+  font-weight: 700; /* en gras */
+  background: var(--accent-clair); /* fond pâle */
+  border-left-color: var(--accent); /* le trait de gauche devient coloré */
+}
+/* .overlay = le voile sombre derrière le menu ouvert */
 .overlay {
-  position: fixed; inset: 0; z-index: 30;
-  background: rgba(20, 30, 50, .4);
-  opacity: 0; visibility: hidden;
-  transition: opacity .3s ease, visibility 0s linear .3s;
+  position: fixed; /* fixe à l'écran */
+  inset: 0; /* raccourci : top, right, bottom, left = 0 -> couvre tout l'écran */
+  z-index: 30; /* devant la page, derrière le menu (40) */
+  background: rgba(20, 30, 50, .4); /* bleu foncé à 40% d'opacité (rgba = rouge, vert, bleu, transparence) */
+  opacity: 0; /* totalement transparent au départ */
+  visibility: hidden; /* invisible et non cliquable */
+  transition: opacity .3s ease, visibility 0s linear .3s; /* disparition douce en 0,3 s */
 }
-.overlay.visible { opacity: 1; visibility: visible; transition: opacity .3s ease; }
+/* .overlay.visible = quand le script ajoute la classe "visible" */
+.overlay.visible {
+  opacity: 1; /* 1 = totalement opaque (le voile apparaît) */
+  visibility: visible; /* visible */
+  transition: opacity .3s ease; /* apparition douce */
+}
 
 /* ---------- Contenu ---------- */
-main { max-width: 960px; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
-h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.2; margin: 0 0 .5rem; text-align: center; }
-h2 { font-size: 1.5rem; margin: 0 0 1rem; text-align: center; }
-h3 { font-size: 1.1rem; margin: 0 0 .4rem; text-align: center; }
-.intro { color: var(--texte-doux); font-size: 1.1rem; margin: 0 0 2rem; text-align: center; }
+/* main = la zone principale de chaque page */
+main {
+  max-width: 960px; /* largeur maximale : le contenu ne s'étire pas sur les grands écrans */
+  margin: 0 auto; /* haut/bas = 0 ; "auto" à gauche/droite = centré horizontalement */
+  padding: 2rem 1.25rem 3rem; /* espace intérieur : 2rem en haut, 1.25rem sur les côtés, 3rem en bas */
+}
+/* h1 = le grand titre de la page */
+h1 {
+  font-size: clamp(1.8rem, 5vw, 2.6rem); /* taille qui s'adapte : minimum 1.8rem, idéal 5% de la largeur d'écran, maximum 2.6rem */
+  line-height: 1.2; /* lignes serrées pour un gros titre */
+  margin: 0 0 .5rem; /* 0 en haut/côtés, .5rem en bas */
+  text-align: center; /* texte centré */
+}
+/* h2 = titre de section */
+h2 {
+  font-size: 1.5rem; /* taille */
+  margin: 0 0 1rem; /* espace sous le titre */
+  text-align: center; /* centré */
+}
+/* h3 = titre de cours / de carte */
+h3 {
+  font-size: 1.1rem; /* taille */
+  margin: 0 0 .4rem; /* petit espace dessous */
+  text-align: center; /* centré */
+}
+/* .intro = le paragraphe d'introduction sous le titre */
+.intro {
+  color: var(--texte-doux); /* gris */
+  font-size: 1.1rem; /* un peu plus grand que le texte normal */
+  margin: 0 0 2rem; /* espace dessous */
+  text-align: center; /* centré */
+}
 
-section { margin-bottom: 3rem; }
-section > h2 { padding-bottom: .5rem; border-bottom: 2px solid var(--accent); }
+/* section = chaque grand bloc de la page */
+section { margin-bottom: 3rem; } /* grand espace sous chaque section */
+/* section > h2 = un h2 placé DIRECTEMENT dans une section (le ">" veut dire "enfant direct") */
+section > h2 {
+  padding-bottom: .5rem; /* espace entre le texte et le trait */
+  border-bottom: 2px solid var(--accent); /* trait coloré de 2px sous le titre */
+}
 
 /* Cartes de l'accueil (3 puis 2 centrées) */
-.grille { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
-.carte {
-  display: block; width: 280px; max-width: 100%; padding: 1.25rem;
-  background: var(--carte); border: 1px solid var(--bordure);
-  border-top: 5px solid var(--accent);
-  border-radius: var(--rayon);
-  color: var(--texte); text-decoration: none;
-  transition: transform .15s, box-shadow .15s;
+/* .grille = conteneur des cartes de l'accueil */
+.grille {
+  display: flex; /* cartes côte à côte */
+  flex-wrap: wrap; /* si pas assez de place, elles passent à la ligne suivante */
+  justify-content: center; /* chaque ligne est centrée */
+  gap: 1rem; /* espace entre les cartes */
 }
-.carte:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(20, 30, 50, .1); }
-.carte p { margin: 0; color: var(--texte-doux); font-size: .95rem; text-align: center; }
-.carte.cejm         { --accent: #a3412b; }
-.carte.math         { --accent: #1f6f5c; }
-.carte.informatique { --accent: #3345b8; }
-.carte.culture-g    { --accent: #8a5a00; }
-.carte.anglais      { --accent: #7b3fa0; }
+/* .carte = une carte-lien vers une matière */
+.carte {
+  display: block; /* se comporte comme un bloc (avec largeur et hauteur) */
+  width: 280px; /* largeur fixe */
+  max-width: 100%; /* mais jamais plus large que l'écran */
+  padding: 1.25rem; /* espace intérieur */
+  background: var(--carte); /* fond blanc */
+  border: 1px solid var(--bordure); /* fin trait gris autour */
+  border-top: 5px solid var(--accent); /* trait coloré épais EN HAUT (remplace le trait gris du haut) */
+  border-radius: var(--rayon); /* coins arrondis */
+  color: var(--texte); /* couleur du texte */
+  text-decoration: none; /* pas de soulignement */
+  transition: transform .15s, box-shadow .15s; /* animation douce de 0,15 s pour le déplacement et l'ombre */
+}
+/* au survol de la carte */
+.carte:hover {
+  transform: translateY(-2px); /* la carte monte de 2px */
+  box-shadow: 0 6px 16px rgba(20, 30, 50, .1); /* une ombre apparaît : 0 horizontal, 6px vertical, 16px de flou, très transparente */
+}
+/* .carte p = le texte descriptif dans une carte */
+.carte p {
+  margin: 0; /* pas d'espace extérieur */
+  color: var(--texte-doux); /* gris */
+  font-size: .95rem; /* un peu plus petit */
+  text-align: center; /* centré */
+}
+/* Chaque carte a sa couleur : on redéfinit --accent pour chaque matière (class="carte cejm" etc.) */
+.carte.cejm         { --accent: #a3412b; } /* carte CEJM : rouge brique */
+.carte.math         { --accent: #1f6f5c; } /* carte Math : vert */
+.carte.informatique { --accent: #3345b8; } /* carte Informatique : bleu */
+.carte.culture-g    { --accent: #8a5a00; } /* carte Culture G : ocre */
+.carte.anglais      { --accent: #7b3fa0; } /* carte Anglais : violet */
 
 /* Les 3 grands boutons de la page Informatique */
-.boutons-parties { display: grid; gap: .75rem; margin-bottom: 3rem; }
-.bouton-partie {
-  display: block; padding: 1.1rem 1.4rem;
-  background: var(--accent); color: #fff;
-  border-radius: var(--rayon);
-  font-size: 1.15rem; font-weight: 600; text-decoration: none;
-  transition: filter .2s, transform .15s;
+/* .boutons-parties = conteneur des grands boutons */
+.boutons-parties {
+  display: grid; /* disposition en grille (ici : une colonne, un bouton par ligne) */
+  gap: .75rem; /* espace entre les boutons */
+  margin-bottom: 3rem; /* espace sous le groupe */
 }
-.bouton-partie:hover { filter: brightness(1.12); transform: translateX(4px); }
-.bouton-partie:focus-visible { outline-color: var(--texte); }
+/* .bouton-partie = un grand bouton-lien */
+.bouton-partie {
+  display: block; /* occupe toute la largeur */
+  padding: 1.1rem 1.4rem; /* espace intérieur */
+  background: var(--accent); /* fond couleur vedette */
+  color: #fff; /* texte blanc (#fff = #ffffff) */
+  border-radius: var(--rayon); /* coins arrondis */
+  font-size: 1.15rem; /* taille du texte */
+  font-weight: 600; /* semi-gras */
+  text-decoration: none; /* pas de soulignement */
+  transition: filter .2s, transform .15s; /* animations douces */
+}
+/* au survol du grand bouton */
+.bouton-partie:hover {
+  filter: brightness(1.12); /* l'éclaire de 12% */
+  transform: translateX(4px); /* le décale de 4px vers la droite */
+}
+.bouton-partie:focus-visible { outline-color: var(--texte); } /* contour clavier en couleur sombre (lisible sur fond coloré) */
 
 /* Un cours / une fiche : c'est ici le bloc à dupliquer */
+/* .course = un bloc de cours (balise <article class="course">) */
 .course {
-  margin-bottom: 1rem; padding: 1.25rem;
-  background: var(--carte); border: 1px solid var(--bordure);
-  border-left: 5px solid var(--accent);
-  border-radius: var(--rayon);
+  margin-bottom: 1rem; /* espace sous chaque cours */
+  padding: 1.25rem; /* espace intérieur */
+  background: var(--carte); /* fond blanc */
+  border: 1px solid var(--bordure); /* fin trait gris autour */
+  border-left: 5px solid var(--accent); /* trait coloré épais à gauche */
+  border-radius: var(--rayon); /* coins arrondis */
 }
-.course p:last-child { margin-bottom: 0; }
-.course.vide { border-style: dashed; color: var(--texte-doux); background: transparent; }
-.course h4 { margin: 1.5rem 0 .4rem; color: var(--accent); }
+.course p:last-child { margin-bottom: 0; } /* le DERNIER paragraphe du cours n'a pas d'espace dessous */
+/* .course.vide = bloc vide "À compléter" */
+.course.vide {
+  border-style: dashed; /* bordure en pointillés */
+  color: var(--texte-doux); /* texte gris */
+  background: transparent; /* pas de fond (on voit celui de la page) */
+}
+/* h4 = sous-titre à l'intérieur d'un cours */
+.course h4 {
+  margin: 1.5rem 0 .4rem; /* 1.5rem au-dessus, 0 sur les côtés, .4rem dessous */
+  color: var(--accent); /* couleur vedette */
+}
+/* pre = bloc de texte "tel quel" (code, exemple d'email) */
 .course pre {
-  background: var(--fond); border: 1px solid var(--bordure); border-radius: var(--rayon);
-  padding: .9rem 1rem; font-size: .9rem; overflow-x: auto;
+  background: var(--fond); /* fond gris clair */
+  border: 1px solid var(--bordure); /* fin trait */
+  border-radius: var(--rayon); /* coins arrondis */
+  padding: .9rem 1rem; /* espace intérieur */
+  font-size: .9rem; /* un peu plus petit */
+  overflow-x: auto; /* si une ligne est trop longue, une barre de défilement horizontale apparaît */
 }
-.course .source { text-align: center; color: var(--texte-doux); margin-top: 0; }
+.course .source { text-align: center; color: var(--texte-doux); margin-top: 0; } /* ligne "source" : centrée, grise, collée au titre */
 
 /* Page "Déposer un cours" */
+/* .consignes = la liste de consignes */
 .consignes {
-  max-width: 640px; margin: 0 auto 1.5rem; padding: 1rem 1.25rem 1rem 2.25rem;
-  background: var(--accent-clair);
-  border-left: 5px solid var(--accent);
-  border-radius: var(--rayon);
+  max-width: 640px; /* largeur maximale */
+  margin: 0 auto 1.5rem; /* centrée, avec 1.5rem dessous */
+  padding: 1rem 1.25rem 1rem 2.25rem; /* haut, droite, bas, gauche (2.25rem pour laisser la place aux puces) */
+  background: var(--accent-clair); /* fond pâle coloré */
+  border-left: 5px solid var(--accent); /* trait coloré à gauche */
+  border-radius: var(--rayon); /* coins arrondis */
 }
-.consignes li { margin-bottom: .25rem; }
+.consignes li { margin-bottom: .25rem; } /* petit espace sous chaque point de la liste */
+/* .bouton-depot = le gros bouton du formulaire */
 .bouton-depot {
-  display: block; max-width: 640px; margin: 0 auto; padding: 1.25rem 1.4rem;
-  background: var(--accent); color: #fff; text-align: center;
-  border-radius: var(--rayon);
-  font-size: 1.2rem; font-weight: 700; text-decoration: none;
-  transition: filter .2s;
+  display: block; /* occupe toute la largeur disponible */
+  max-width: 640px; /* largeur maximale */
+  margin: 0 auto; /* centré */
+  padding: 1.25rem 1.4rem; /* espace intérieur */
+  background: var(--accent); /* fond couleur vedette */
+  color: #fff; /* texte blanc */
+  text-align: center; /* texte centré */
+  border-radius: var(--rayon); /* coins arrondis */
+  font-size: 1.2rem; /* taille du texte */
+  font-weight: 700; /* gras */
+  text-decoration: none; /* pas de soulignement */
+  transition: filter .2s; /* animation douce de l'éclaircissement */
 }
-.bouton-depot:hover { filter: brightness(1.12); }
-.bouton-depot:focus-visible { outline-color: var(--texte); }
-.alternative { text-align: center; margin-top: 1rem; color: var(--texte-doux); }
+.bouton-depot:hover { filter: brightness(1.12); } /* éclairci de 12% au survol */
+.bouton-depot:focus-visible { outline-color: var(--texte); } /* contour clavier sombre */
+.alternative { text-align: center; margin-top: 1rem; color: var(--texte-doux); } /* petite phrase sous le bouton : centrée, espacée, grise */
 
-.site-footer { text-align: center; padding: 1.5rem; color: var(--texte-doux); font-size: .9rem; border-top: 1px solid var(--bordure); }
+/* .site-footer = le pied de page */
+.site-footer {
+  text-align: center; /* centré */
+  padding: 1.5rem; /* espace intérieur */
+  color: var(--texte-doux); /* gris */
+  font-size: .9rem; /* un peu plus petit */
+  border-top: 1px solid var(--bordure); /* fin trait au-dessus */
+}
 
+/* @media = "seulement SI l'écran correspond à la condition" (ici : écran de 600px de large ou moins = téléphone) */
 @media (max-width: 600px) {
-  main { padding-top: 1.25rem; }
-  .bouton-partie { font-size: 1rem; }
+  main { padding-top: 1.25rem; } /* moins d'espace en haut sur téléphone */
+  .bouton-partie { font-size: 1rem; } /* texte des grands boutons plus petit sur téléphone */
 }
+/* prefers-reduced-motion : si la personne a demandé "moins d'animations" dans son système */
 @media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; scroll-behavior: auto !important; }
+  * { transition: none !important; scroll-behavior: auto !important; } /* on coupe toutes les animations ; !important = "cette règle gagne sur toutes les autres" */
 }

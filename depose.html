@@ -1,36 +1,73 @@
 <!DOCTYPE html>
+<!-- ============================================================
+     COMMENT LIRE UN FICHIER HTML (à lire une fois) :
+     Le HTML décrit le CONTENU de la page avec des "balises" entre < >.
+       <balise> ... </balise> : la 1re ouvre, la 2e (avec /) ferme. Le texte au milieu est le contenu.
+       attribut="valeur"      : un réglage placé dans la balise ouvrante (ex : href="page.html").
+       class="nom"            : étiquette qui relie l'élément à un style du fichier style.css.
+       id="nom"               : nom UNIQUE d'un élément (utilisé par les liens # et par le JavaScript).
+     Un commentaire HTML s'écrit comme celui-ci : il est invisible sur la page.
+     ============================================================ -->
+<!-- Ligne 1 ci-dessus (DOCTYPE) : dit au navigateur "ceci est une page HTML moderne". Elle doit rester tout en haut. -->
+<!-- <html> = balise qui contient TOUTE la page ; lang="fr" = la page est écrite en français (utile aux lecteurs d'écran et aux traducteurs) -->
 <html lang="fr">
+<!-- <head> = l'"en-tête technique" : informations invisibles sur la page (titre d'onglet, styles...) -->
 <head>
+  <!-- <meta charset="UTF-8"> = alphabet utilisé : UTF-8 permet les accents et symboles (é, —, ☰) -->
   <meta charset="UTF-8">
+  <!-- <meta name="viewport" ...> = sur téléphone, la page prend la largeur de l'écran (width=device-width) et n'est pas zoomée au départ (initial-scale=1) -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- <title> = le texte affiché dans l'ONGLET du navigateur : modifie-le entre les balises -->
   <title>Déposer un cours — BTS SIO</title>
+  <!-- <link rel="icon"> = la petite icône de l'onglet ; href = le fichier utilisé (favicon.ico) -->
   <link rel="icon" href="favicon.ico">
+  <!-- <link rel="stylesheet"> = branche un fichier de styles ; href = son emplacement (css/style.css = apparence de tout le site) -->
   <link rel="stylesheet" href="css/style.css">
+<!-- </head> ferme l'en-tête technique -->
 </head>
+<!-- <body> = tout ce qui est VISIBLE sur la page ; class="depose" = choisit la couleur de la matière (voir style.css) -->
 <body class="depose">
   <!-- L'en-tête et le menu sont ajoutés automatiquement par js/script.js -->
 
+  <!-- <main> = le contenu principal de la page -->
   <main>
+    <!-- <h1> = le grand titre de la page (un seul par page) -->
     <h1>Déposer un cours</h1>
+    <!-- <p class="intro"> = paragraphe d'introduction (class="intro" = style centré et gris) -->
     <p class="intro">Envoie tes cours ou fiches. Ils seront relus avant d'être ajoutés au site.</p>
 
+    <!-- <section> = une grande partie de la page -->
     <section>
+      <!-- <h2> = titre de niveau 2 : le titre de cette section (modifie le texte) -->
       <h2>Formulaire d'envoi</h2>
 
+      <!-- <ul class="consignes"> = liste À PUCES (ul = "unordered list") ; class="consignes" = encadré coloré -->
       <ul class="consignes">
+        <!-- <li> = un point de la liste -->
         <li>Tu dois être connecté à un compte Google pour envoyer un fichier.</li>
+        <!-- <strong> = texte en GRAS (ici l'avertissement important) -->
         <li>Indique ton nom et la matière dans le formulaire. <strong>Important : pour la Culture G, précise ta classe (A ou B).</strong></li>
         <li>N'envoie pas d'informations personnelles dans tes documents.</li>
+      <!-- </ul> ferme la liste -->
       </ul>
 
       <!-- Lien du formulaire Google : pour le changer, remplace l'adresse dans href -->
+      <!-- <a> = un LIEN ; class="bouton-depot" = il a l'apparence d'un gros bouton ; href = adresse du formulaire (à remplacer pour changer de formulaire) ;
+           target="_blank" = s'ouvre dans un NOUVEL onglet ; rel="noopener" = sécurité du nouvel onglet ; le texte entre <a> et </a> est le texte du bouton -->
       <a class="bouton-depot" href="https://forms.gle/SM5EXJ7nc6bLEKZo7" target="_blank" rel="noopener">Ouvrir le formulaire de dépôt</a>
+      <!-- Petit texte sous le bouton (class="alternative" = centré, gris) -->
       <p class="alternative">Le formulaire s'ouvre dans un nouvel onglet.</p>
+    <!-- </section> ferme la partie -->
     </section>
 
+  <!-- </main> ferme le contenu principal -->
   </main>
 
+  <!-- <footer> = le pied de page. class="site-footer" = son style. © = symbole copyright. <br> = retour à la ligne. Modifie le texte librement. -->
   <footer class="site-footer">© 2026 Mon carnet de cours — BTS SIO. Tous droits réservés.<br>By Denma (Oscar c'est mon site pas le tien)</footer>
+  <!-- <script src="js/script.js"> = charge et exécute ce fichier JavaScript (à garder en bas de page) -->
   <script src="js/script.js"></script>
+<!-- </body> ferme le contenu visible -->
 </body>
+<!-- </html> ferme la page entière -->
 </html>
